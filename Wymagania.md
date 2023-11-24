@@ -18,7 +18,7 @@ Aplikacja rozróżnia dwa typy użytkowników:
 - Widok przelewów wszystkich użytkowników, które oczekują zaksięgowania. Użytkownik ma opcje zaksięgowania bądź odrzucenia (bez podania przyczyny) każdego z nich
 - Historia decyzji ze szczegółami każdego z przelewów
 
-// todo use-case diagram
+
 
 ## 3. Wymagania bezpieczeństwa
 
