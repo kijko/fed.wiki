@@ -18,7 +18,9 @@ Aplikacja rozróżnia dwa typy użytkowników:
 - Widok przelewów wszystkich użytkowników, które oczekują zaksięgowania. Użytkownik ma opcje zaksięgowania bądź odrzucenia (bez podania przyczyny) każdego z nich
 - Historia decyzji ze szczegółami każdego z przelewów
 
+### 2.4. Diagram przypadków użycia
 
+![use-case-diagram](https://github.com/kijko/fed/blob/master/docs/use-case-diagram.png)
 
 ## 3. Wymagania bezpieczeństwa
 
