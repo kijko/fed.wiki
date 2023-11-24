@@ -22,114 +22,55 @@ Aplikacja rozróżnia dwa typy użytkowników:
 
 ## 3. Wymagania bezpieczeństwa
 
-02-Configuration_and_Deployment_Management_Testing
-## Configuration Management
+### 3.1. Uwierzytelnianie oraz sesja
+- W przypadku logowania adresem e-mail oraz hasłem - hasło powinno zawierać conajmniej 10 znaków, w tym conajmniej jedną cyfrę oraz znak specjalny
+- Użytkownik powinien mieć obowiązek regularnej zmiany hasła
+- Implementacja mechanizmu blokowania konta użytkownika po 5ciu nieudanych próbach logowania w ciągu 60 sekund
+- Implementacja uwierzytelniania dwuskładnikowego
 
-### 1. Secure Defaults
-- **Default Security Settings:** Ensure that the application's default configuration settings prioritize security.
-- **Remove Unnecessary Features:** Disable or remove any unnecessary services or features that are not required for the application's functionality.
+### 3.2. Upoważniony dostęp
+- Każdy z użytkowników nie ma prawa dostępu do informacji/akcji innych użytkowników niezależnie od rodzaju użytkownika
+- Każdy przelew wykonany w aplikacji musi zostać zaksięgowany bądź odrzucony przez pracownika banku
+- Implementacja mechanizmu ograniczającego długość sesji użytkownika w celu zapobiegania nieupoważnionemu dostępowi
 
-### 2. Configuration Files
-- **Access Control:** Protect configuration files to prevent unauthorized access and modifications.
-- **Sensitive Information:** Ensure that sensitive information, such as database connection strings or API keys, is not stored in plain text in configuration files.
+### 3.3. Ochrona danych
+- Wszystkie dane przesyłane przez sieć muszą być zabezpieczone przez podsłuchem oraz zmianą przez osoby trzecie
+- Wszystkie dane wrażliwe składowane przez system przechowywane są w formie "zahaszowanej" badź zaszyfrowanej tak, aby uniemożliwić dostęp do danych w przypadku nieautoryzowanego dostępu
+- Minimalizm - system przyjmuję oraz przechowuje minimalna ilość danych użytkownika potrzebnych do zapewnienia usługi 
+- Minimalne wymagania dotyczące algorytmów szyfrowania/protokołów komunikacji 
+a) W przypadku użycia protokołu HTTP powinien być użyty HTTPS z TLS w wersji min. 1.3
+b) W razie potrzeby szyfrowania symetrycznego powinien być użyty algorytm "AES256"
+c) W razie potrzeby szyfrowania z kluczem publicznym powinien zostać użyty RSA z kluczem długości 2048bit
+d) W razie potrzeby "haszowania" powinien zostać użyty algorytm "SHA-256"
 
-### 3. Patch Management
-- **Regular Updates:** Regularly update all software components to their latest stable versions.
-- **Vulnerability Tracking:** Keep track of vulnerabilities in third-party components and apply patches as soon as they are available.
+### 3.4. "Walidacja" danych wejściowych
+- Wszystkie dane wejściowe wprowadzane przez użytkowników są sprawdzane przynajmniej po stronie serwera
 
-## Deployment Management
+### 3.5. Obsługa błędów
+- Błędy zgłaszane przez aplikację kliencką jak i serwerową nie zawierają żadnych szczegółów implementacyjnych oprócz krótkiej wiadomości o błędzie
 
-### 1. Secure Deployment Process
-- **Automated Deployment:** Utilize automated deployment processes to minimize human error.
-- **Deployment Checklist:** Maintain a checklist to ensure all security measures are implemented before deployment.
+### 3.6. Monitorowanie systemu
+- System gromadzi szczegółowe dane o kluczowych akcjach wykonywanych przez użytkowników
+- System gromadzi dane o błędach wewnętrznych systemu. Dane te nie powinny zawierać danych wrażliwych użytkowników
 
-### 2. Environment Segregation
-- **Separate Environments:** Maintain separate environments (development, testing, production) and ensure strict access controls for each.
-- **Data Segregation:** Use different data sets for development/testing and production environments.
+### 3.7. Konfiguracja, wdrożenia i infrastruktura
+- Sekretne wartości konfiguracji tj. hasła do bazy danych nie powinny znajdować się w plikach konfiguracyjnych w niezaszyfrowanej formie
+- Pliki konfiguracyjne środowisk aplikacji powinny być zabezpieczone przed nieupoważnionym dostępem
+- Wdrożenie/aktualizacja aplikacji powinna być łatwa oraz automatyczna w celu uniknięcia błędów ludzkich skutkujących lukami bezpieczeństwa
+- Automatyczne wdrożenia powinny być zintegrowane z automatycznymi narzędziami statycznej oraz dynamicznej analizy kodu w celu wykrycia potencjalnych luk bezpieczeństwa
+- Oprócz środowiska końcowego (produkcyjnego) w procesie powinno istnieć przynajmniej jedno dodatkowe środowisko imitujące środowisko końcowe służące testowaniu. Środowisko to nie powinno zawierać żadnych danych prawdziwych użytkowników
+- Zapewnienie nadmiarowej infrastruktury w celu zapewnienia wysokiej dostępności systemu 
+- Konfiguracja firewall tak, aby zezwolić jedynie na komunikacje protokołami i portami wymaganymi przez system
+- System posiada procedury: 
+a) na wypadek naruszenia bezpieczeństwa systemu 
+b) regularnego tworzenia kopii zapasowych
+c) przywracania systemu na wypadek krytycznych awarii
 
-### 3. Backup and Recovery
-- **Regular Backups:** Implement regular backup procedures for application data.
-- **Recovery Plan:** Develop and test a recovery plan for critical data and system components in case of failure or breach.
+### 3.8. Testy logiki biznesowej
+- Automatyczne testy jednostkowe oraz integracyjne testujące logikę biznesową
 
-### 4. Security Testing in CI/CD Pipeline
-- **Automated Security Scans:** Integrate automated security scanning tools into the Continuous Integration/Continuous Deployment (CI/CD) pipeline.
-- **Code Analysis:** Utilize static and dynamic code analysis tools to identify potential security issues before deployment.
+### 3.9. Testy aplikacji klienckiej
+- Automatyczne testy sprawdzające interfejs użytkownika
 
-### 5. Network Security
-- **Firewall Configuration:** Configure firewalls to restrict traffic to and from the application to only necessary ports and protocols.
-- **Secure Communication:** Ensure secure communication channels for all components of the application, including databases and APIs.
-
-
-03-Identity_Management_Testing
-- **Regular Changes:** Encourage or mandate regular password changes, while preventing the reuse of recent passwords.
-
-
-04-Authentication_Testing
-### 3.1. Secure Authentication
-- **Strong Password Policies:** Enforce strong password creation rules for all users.
-- **Account Lockout Mechanisms:** Implement account lockout mechanisms after a set number of failed login attempts.
-- **Two-Factor Authentication (2FA):** Consider implementing 2FA for added security, especially for bank employee logins.
-
-05-Authorization_Testing
-### 2. Access Control
-- **Function Level Access Control:** Ensure that users can only access the features relevant to their role.
-
-
-06-Session_Management_Testing
-### 2. Secure Session Management
-- **Session Timeout:** Implement automatic session timeouts to prevent unauthorized access.
-- **Secure Cookies:** Use secure, HttpOnly, and SameSite attributes for cookies.
-
-07-Input_Validation_Testing
-
-### 3. Input Validation
-- **Server-Side Validation:** All user inputs, including transfer amounts and account numbers, must be validated on the server side to prevent injection attacks.
-
-08-Testing_for_Error_Handling
-### 4. Error Handling
-- **Custom Error Pages:** Implement custom error pages/reponses to prevent leakage of sensitive application or server information.
-
-
-09-Testing_for_Weak_Cryptography
-TLS 1.3
-sym AES256
-asym RSA 2048 key size
-SHA-256 or SHA-3 as hashing functions
-
-10-Business_Logic_Testing
-automatic unit and integration tests to verify business logic works properly 
-
-
-11-Client-side_Testing
-automatic e2e testing 
-
-
-12-API_Testing
-automatic backend API testing
-
-
-preapre bcm and disaster recovery 
-
-Other:
-### 3. Data Protection and Privacy
-- **Encryption:** Ensure that sensitive data, such as account numbers and transaction details, is encrypted both in transit (TLS) and at rest.
-- **Data Minimization:** Collect and retain only the data that is necessary for the application's functionality.
-
-### 1. Money Transfer Security
-- **Approval Workflow:** Ensure that all money transfer requests are subject to an approval process by a bank employee.
-- **Audit Trails:** Maintain detailed audit logs of all transfer requests, approvals, and rejections.
-
-### 5. Monitoring and Logging
-- **Real-Time Monitoring:** Implement real-time monitoring to detect and respond to suspicious activities.
-- **Audit Logs:** Maintain logs of all critical actions performed in the application, ensuring the logs are tamper-proof.
-
-
-## Compliance and Reporting
-- **Regular Security Audits:** Conduct regular security audits and penetration testing in line with OWASP recommendations.
-- **Incident Response Plan:** Develop and maintain an incident response plan to handle potential security breaches.
-
-
-
-
-
-
+### 3.10. Testy aplikacji serwerowej
+- Automatyczne testy sprawdzające poprawność odpowiedzi serwera
