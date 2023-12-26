@@ -8,6 +8,7 @@ Celem projektu jest stworzenie prostego systemu bankowości internetowej obsług
 Aplikacja rozróżnia dwa typy użytkowników:
 1. **Klient** - zlecający operację na koncie
 2. **Bankier** - akceptujący/odrzucający daną operację
+3. **Administrator** - dodający użytkowników oraz nadający im uprawnienia (role)
 
 ### 2.2. Kluczowe funkcjonalności klienta
 - Widok danych użytkownika tj. imię, nazwisko, numer konta, stan konta
@@ -18,9 +19,13 @@ Aplikacja rozróżnia dwa typy użytkowników:
 - Widok przelewów wszystkich użytkowników, które oczekują zaksięgowania. Użytkownik ma opcje zaksięgowania bądź odrzucenia (bez podania przyczyny) każdego z nich
 - Historia decyzji ze szczegółami każdego z przelewów
 
+### 2.4. Kluczowe funkcjonalności Administratora
+- Dodawanie nowych użytkowników z daną rolą w systemie (Klient lub Bankier)
+- Blokowanie użytkowników
+
 ### 2.4. Diagram przypadków użycia
 
-![use-case-diagram](https://github.com/kijko/fed/blob/master/docs/use-case-diagram.png)
+![use-case-diagram](https://github.com/kijko/fed/blob/master/docs/use-case-diagram.jpg)
 
 ## 3. Wymagania bezpieczeństwa
 
