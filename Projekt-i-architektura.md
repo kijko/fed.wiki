@@ -64,6 +64,18 @@ i zawiera się w głównej dokumentacji projektu.
 Komunikacja pomiędzy aplikacją serwerową, a bazą danych jest szyfrowana
 za pomocą TLS.
 
+### 3.5. Uwierzytelnianie, autoryzacja i sesja użytkownika
+Sesja użytkownika reprezentowana jest przez żeton [JWT](https://jwt.io/), który jest wynikiem pomyślnego uwierzytelnienia
+użytkownika.
+Żeton jest przechowywany w "Cookies" przeglądarki internetowej i jest dołączany automatycznie do nagłówków każdego żądania
+HTTP wykonanego do API aplikacji serwerowej.
+Aplikacja serwerowa weryfikuje poprawność żetonu dla każdego żądania i jeśli ten jest poprawny (inaczej: nie zfałszowany), pozyskuje z niego
+dane użytkownika, którego dotyczy żądanie.
+Rozwiązanie to wspiera bezstanowość serwera aplikacyjnego, ponieważ nie musi on przechowywać stanu sesji poszczególnych
+użytkowników.
+
+
+
 ## 4. Wdrożenie
 
 Wdrożenie systemu generalnie sprowadza się do dwóch kroków:
