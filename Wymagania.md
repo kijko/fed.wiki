@@ -25,7 +25,7 @@ Aplikacja rozróżnia dwa typy użytkowników:
 
 ### 2.4. Diagram przypadków użycia
 
-![use-case-diagram](https://github.com/kijko/fed/blob/master/docs/use-case-diagram.jpg)
+![use-case-diagram](https://github.com/kijko/fed/blob/master/docs/use-case-diagram.jpg?raw=true)
 
 ## 3. Wymagania bezpieczeństwa
 
