@@ -8,73 +8,107 @@ których wynikiem są dokumenty [Wymagania](./Wymagania.md) oraz
 
 Dokument [Wymagania](./Wymagania.md), obok samych wymagań funkcjonalnych aplikacji,
 opisuje również wymagania bezpieczeństwa jakie system powinien spełniać.
-Wiele z nich nie zostało uwzględnionych w [Projekt i architektura](./Projekt-i-architektura.md)
-przez co w sekcji "1.2. Identyfikacja zagrożeń" wypunktowaliśmy konkretne zagrożenia wraz
-z ich strategią ograniczenia ryzyka.
 
 ### 1.2. Identyfikacja zagrożeń
 
-Posługując się metodologią identyfikacji zagrożeń systemów informatycznych
-[STRIDE](https://en.wikipedia.org/wiki/STRIDE_(security)) opracowanej
-przez inżynierów Microsoftu w 1990r. wyszczególniamy następujące zagrożenia
+Posługując się metodologią kategoryzacji zagrożeń systemów informatycznych
+[STRIDE](https://en.wikipedia.org/wiki/STRIDE_(security)) 
+(ang. Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege) opracowanej
+przez inżynierów Microsoft w 1990r. wyszczególniamy następujące kategorie zagrożeń:
+
+
+
 
 #### 1.2.1. Podszywanie się (ang. Spoofing)
 
-a) <b>Brak uwierzytelniania dwuskładnikowego</b> - 
-Projekt systemu przewiduje tylko jeden rodzaj uwierzytelniania użytkowników (login/hasło) co 
-zdecydowanie ułatwia atakującym podszycie się pod innych użytkowników
+a) <b>Kradzież tożsamości (ang. User Identity Spoofing)</b>
 
-<b>Strategia ograniczenia ryzyka:</b> Akceptacja ryzyka
+<b>Opis zagrożenia:</b> Atakujący wykorzystuje kradzone dane uwierzytelniające do podszycia się pod danego użytkownika.
+Dane uwierzytelniające mogą zostać zdobyte w skutek udanego ataku typu "Phishing" bądź ataku brutalnej siły na mechanizm
+uwierzytelniania aplikacji.
 
-<b>Wyjaśnienie:</b> Powodem braku jest chęć zachowania prostoty systemu z uwagi na edukacyjny
+<b>Propozycje na ograniczenia ryzyka:</b>
+1. Implementacja uwierzytelniania wieloskładnikowego
+2. Wymuszenie silnych haseł użytkowników
+3. Blokowanie kont użytkowników po kilku nieudanych próbach logowania
+
+<b>Przyjęta strategia:</b> Ryzyko częściowo zredukowane - System wymusza silne hasła użytkowników, lecz nie jest zabezpieczony
+przed atakami brutalnej siły oraz nie implementuje uwierzytelniania wieloskładnikowego.
+Powodem braków jest chęć zachowania prostoty systemu z uwagi na edukacyjny
 charakter projektu.
 
+b) <b>Kradzież sesji (ang. Session Hijacking)</b>
 
-b) <b>Brak zewnętrznego źródła uwierzytelniania</b> -
-Mechanizm uwierzytelniania przewidziany został jako własna implementacja w
-ramach aplikacji serwerowej. Każda podatność serwera aplikacyjnego, może skutkować
-podszyciem się atakującego pod dowolnego użytkownika
+<b>Opis zagrożenia:</b> Atakujący kradnie bądź przewiduje/zgaduje żeton sesji użytkownika przejmując jego sesje 
+aplikacji internetowej
 
-<b>Strategia ograniczenia ryzyka:</b> Akceptacja ryzyka
+<b>Propozycje na ograniczenie ryzyka:</b>
+1. Szyfrowanie (odpowiednio silne) komunikacji pomiędzy komponentami systemu
+2. Odpowiednia konfiguracja "Cookies" przeglądarki - m.in. flaga "HttpOnly"
+3. Mechanizm uwierzytelniania oparty o żeton z ograniczonym czasem życia
 
-<b>Wyjaśnienie:</b> Powodem braku jest chęć zachowania prostoty systemu z uwagi na edukacyjny
-charakter projektu.
+<b>Przyjęta strategia:</b> Ryzyko zredukowane - Projekt przewiduje implementacje wszystkich z wyżej wymienionych propozycji
+
+c) <b>Ataki typu XSS (and. Cross-site Scripting)</b>
+
+<b>Opis zagrożenia:</b> Atakujący wstrzykuje odpowiednio spreparowany kod do systemu, który później wykonywany
+przez użytkowników wymusza konkretne aktywności jak i również może przesyłać dane
+wrażliwe do zewnętrznego źródła.
+
+<b>Propozycje na ograniczenie ryzyka:</b>
+1. Polityka ograniczenia zaufania do danych wejściowych wprowadzanych przez użytkowników systemu
+2. Mechanizmy sprawdzania poprawności oraz czyszczenia (ang. sanitization) danych wejściowych
+3. Konfiguracja nagłówka CSP (Content Security Policy)
+
+<b>Przyjęta strategia:</b> Ryzyko zredukowane - Projekt systemu przewiduje implementacje wszystkich z wyżej wymienionych propozycji
+
 
 #### 1.2.2. Modyfikacja danych (ang. Tampering)
 
-a) <b>Brak izolacji sieciowej serwera bazy danych</b> -
-Wg projektu serwer bazy danych jest nadmiarowo dostępny w sieci publicznej
+a) <b>Atak typu "Man-in-the-Middle"</b>
 
-<b>Strategia ograniczenia ryzyka:</b> Akceptacja ryzyka
+<b>Opis zagrożenia:</b> Atakujący przechwytuje i modyfikuje nieszyfrowaną 
+komunikacje pomiędzy komponentami systemu.
 
-<b>Wyjaśnienie:</b> Powodem braku jest chęć zachowania prostoty systemu z uwagi na edukacyjny
-charakter projektu.
+<b>Propozycje na ograniczenie ryzyka:</b>
+1. Szyfrowanie całej komunikacji pomiędzy komponentami systemu
 
+<b>Przyjęta strategia:</b> Ryzyko zredukowane - Projekt przewiduje użycie TLS w obu przypadkach komunikacji tj.
+Przeglądarka - serwer aplikacyjny oraz serwer aplikacyjny - baza danych
 
-b) <b>Brak dedykowanego serwera bazy danych</b> -
-Serwer bazy danych użyty w systemie jest darmowym rozwiązaniem firmy zewnętrznej.
-Rozwiązanie to nie gwarantuje odpowiedniej separacji instancji bazy danych od 
-innych klientów tej firmy, co może skutkować zagrożeniem modyfikacji kluczowych
-danych systemu.
+b) <b>Atak typu "SSL stripping"</b>
 
-<b>Strategia ograniczenia ryzyka:</b> Akceptacja ryzyka
+<b>Opis zagrożenia:</b> W ataku "SSL stripping" atakujący doprowadza przeglądarkę użytkownika do przejścia z protokołu 
+szyfrowanego HTTPS na HTTP, co umożliwia mu później atak "Man-in-the-Middle".
 
-<b>Wyjaśnienie:</b> Powodem braku jest chęć zachowania prostoty systemu z uwagi na edukacyjny
-charakter projektu.
+<b>Propozycje na ograniczenie ryzyka:</b>
+1. Konfiguracja HSTS (HTTP Strict Transport Security)
+
+<b>Przyjęta strategia:</b> Ryzyko zredukowane - Projekt przewiduje konfiguracje HSTS oraz przekierowanie
+wszystkich zapytań HTTP na HTTPS w serwerze HTTP
 
 #### 1.2.3. Zaprzeczenie (ang. Repudiation)
 
-a) <b>System nie gromadzi informacji o kluczowych akcjach wykonywanych przez użytkowników</b> -
-Jedynie akcje związane z przelewami środków są utrwalane w bazie danych systemu.
-Akcje administracyjne oraz ważne zdarzenia systemowe nie są utrwalane
+a) <b>Nieautoryzowane dodanie, blokowanie czy nadanie praw użytkownikowi przez Administratora</b>
 
-<b>Strategia ograniczenia ryzyka:</b> Akceptacja ryzyka
+<b>Opis zagrożenia:</b> Administrator ma pełną kontrolę nad tworzeniem/blokowaniem użytkowników w systemie,
+co może prowadzić do nadużyć ze strony osób pełniących tę funkcję.
 
-<b>Wyjaśnienie:</b> Powodem braku jest chęć zachowania prostoty systemu z uwagi na edukacyjny
-charakter projektu.
+<b>Propozycje na ograniczenie ryzyka:</b>
+1. Implementacja mechanizmów rejestrujących aktywność użytkowników w systemie
+2. Implementacja mechanizmu zezwoleń zintegrowanego z operacjami na użytkownikach, tak aby każda
+operacja wymagała akceptacji przełożonego lub osoby trzeciej
 
-b) odpowiednia infras logowania nie jest przewidziana
-tbd ...
+<b>Przyjęta strategia:</b> Akceptacja ryzyka - z uwagi na edukacyjny charakter projektu powyższe
+propozycje nie zostały uwzględnione w projekcie
+
+#### 1.2.4. Wyciek poufnych informacji (ang. Information disclosure)
+
+#### 1.2.5. Odmowa usługi z uwagi na brak zasobów (ang. Denial of service)
+
+#### 1.2.6. Podniesienie uprawnień (ang. Elevation of privilege)
+
+
 
 
 ## 2. Faza budowy oprogramowania

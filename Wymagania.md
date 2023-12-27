@@ -30,13 +30,15 @@ Aplikacja rozróżnia dwa typy użytkowników:
 ## 3. Wymagania bezpieczeństwa
 
 ### 3.1. Uwierzytelnianie oraz sesja
-- W przypadku logowania adresem e-mail oraz hasłem - hasło powinno zawierać conajmniej 10 znaków, w tym conajmniej jedną cyfrę oraz znak specjalny
+- W przypadku logowania z hasłem - hasło powinno zawierać conajmniej 10 znaków, w tym conajmniej jedną cyfrę oraz znak specjalny
 - Użytkownik powinien mieć obowiązek regularnej zmiany hasła
 - Implementacja mechanizmu blokowania konta użytkownika po 5ciu nieudanych próbach logowania w ciągu 60 sekund
 - Implementacja uwierzytelniania dwuskładnikowego
+- Implementacja wszelakich środków bezpieczeństwa związanych z zapytaniami HTTP wspieranych przez 
+przeglądarki internetowe. Np. nagłówki CSP (Content Security Policy), HSTS, CORS czy flaga "HttpOnly" dla "Cookies"
 
 ### 3.2. Upoważniony dostęp
-- Każdy z użytkowników nie ma prawa dostępu do informacji/akcji innych użytkowników niezależnie od rodzaju użytkownika
+- Każdy z użytkowników nie ma prawa dostępu do informacji/akcji innych użytkowników z wyjątkiem Administratorów
 - Każdy przelew wykonany w aplikacji musi zostać zaksięgowany bądź odrzucony przez pracownika banku
 - Implementacja mechanizmu ograniczającego długość sesji użytkownika w celu zapobiegania nieupoważnionemu dostępowi
 

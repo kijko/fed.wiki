@@ -66,7 +66,7 @@ za pomocą TLS.
 
 ### 3.5. Uwierzytelnianie, autoryzacja i sesja użytkownika
 Sesja użytkownika reprezentowana jest przez żeton [JWT](https://jwt.io/), który jest wynikiem pomyślnego uwierzytelnienia
-użytkownika.
+użytkownika. Czas życia żetonu (długość sesji) to 30 min. System nie wspiera żadnego mechanizmu automatycznego przedłużania sesji.
 Żeton jest przechowywany w "Cookies" przeglądarki internetowej i jest dołączany automatycznie do nagłówków każdego żądania
 HTTP wykonanego do API aplikacji serwerowej.
 Aplikacja serwerowa weryfikuje poprawność żetonu dla każdego żądania i jeśli ten jest poprawny (inaczej: nie zfałszowany), pozyskuje z niego
@@ -74,7 +74,8 @@ dane użytkownika, którego dotyczy żądanie.
 Rozwiązanie to wspiera bezstanowość serwera aplikacyjnego, ponieważ nie musi on przechowywać stanu sesji poszczególnych
 użytkowników.
 
-
+System implementuje tylko jeden sposób uwierzytelniania użytkowników tj. para login/hasło. Hasło użytkownika zawiera 
+conajmniej 10 znaków, w tym jedną cyfrę i znak specjalny
 
 ## 4. Wdrożenie
 
