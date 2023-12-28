@@ -41,6 +41,8 @@ przeglądarki internetowe. Np. nagłówki CSP (Content Security Policy), HSTS, C
 - Każdy z użytkowników nie ma prawa dostępu do informacji/akcji innych użytkowników z wyjątkiem Administratorów
 - Każdy przelew wykonany w aplikacji musi zostać zaksięgowany bądź odrzucony przez pracownika banku
 - Implementacja mechanizmu ograniczającego długość sesji użytkownika w celu zapobiegania nieupoważnionemu dostępowi
+- Użytkownik techniczny bazy danych, wykorzystywany w aplikacji serwerowej do manipulacji bazą danych
+powinien mieć ograniczone prawa do minimum potrzebnych do działania aplikacji.
 
 ### 3.3. Ochrona danych
 - Wszystkie dane przesyłane przez sieć muszą być zabezpieczone przez podsłuchem oraz zmianą przez osoby trzecie
@@ -54,6 +56,7 @@ d) W razie potrzeby "haszowania" powinien zostać użyty algorytm "SHA-256"
 
 ### 3.4. "Walidacja" danych wejściowych
 - Wszystkie dane wejściowe wprowadzane przez użytkowników są sprawdzane przynajmniej po stronie serwera
+- W zapytaniach do bazy danych, gdzie możliwe, używać funkcjonalności "Prepared Statements"
 
 ### 3.5. Obsługa błędów
 - Błędy zgłaszane przez aplikację kliencką jak i serwerową nie zawierają żadnych szczegółów implementacyjnych oprócz krótkiej wiadomości o błędzie

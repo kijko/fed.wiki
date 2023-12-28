@@ -155,8 +155,19 @@ przed tego typu atakami, jednakże architektura systemu jest skalowalna więc da
 
 #### 1.2.6. Podniesienie uprawnień (ang. Elevation of privilege)
 
+<b>a) Podniesienie uprawnień poprzez atak wstrzykiwania kodu SQL (ang. SQL Injection)</b>
 
+<b>Opis zagrożenia:</b> System korzystający z relacyjnej bazy danych oraz korzystający z 
+danych wejściowych użytkowników w zapytaniach do takiej bazy - 
+jest narażony na ataki typu
+"SQL Injection". Atakujący, który znalazł taką lukę zyskuje pełną dowolność w manipulacji 
+bazą danych
 
+<b>Propozycje na ograniczenie ryzyka:</b>
+1. Użycie funkcjonalności bazy danych "Prepared Statements" w zapytaniach SQL
+2. Ograniczenie do minimum praw użytkownika bazy danych wykorzystywanego w aplikacji serwerowej
+
+<b>Przyjęta strategia:</b> Ryzyko zredukowane - wymagania bezpieczeństwa uwzględniają wyżej wymienione propozycje
 
 ## 2. Faza budowy oprogramowania
 tbd
