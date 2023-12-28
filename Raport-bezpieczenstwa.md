@@ -134,7 +134,7 @@ implementacyjne systemu (np. użyte technologie)
 ułatwiają atakującym wyszukiwanie luk bezpieczeństwa
 
 <b>Propozycje na ograniczenie ryzyka:</b>
-1. System zwraca obsolutne minimum lub brak informacji o błędzie dla użytkownika.
+1. System zwraca absolutne minimum lub brak informacji o błędzie dla użytkownika.
 Szczegóły błędów logowane są w specjalnym logu dostępnym jedynie dla administratorów
 infrastruktury systemu.
 
