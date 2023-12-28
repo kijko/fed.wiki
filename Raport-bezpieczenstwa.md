@@ -13,13 +13,17 @@ w rozdziale 3 opisuje również wymagania bezpieczeństwa jakie system powinien 
 
 Posługując się metodologią kategoryzacji zagrożeń systemów informatycznych
 [STRIDE](https://en.wikipedia.org/wiki/STRIDE_(security)) 
-(ang. Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege) opracowanej
-przez inżynierów Microsoft w 1990r. wyszczególniamy następujące kategorie zagrożeń:
+ opracowanej
+przez inżynierów Microsoft w 1990r. zidentyfikowane zagrożenia zostały pogrupowane na sześć grup: 
+- Podszywanie się (ang. Spoofing)
+- Modyfikacja danych (ang. Tampering)
+- Zaprzeczenie (ang. Repudiation)
+- Wyciek poufnych informacji (ang. Information disclosure)
+- Odmowa usługi z uwagi na brak zasobów (ang. Denial of service)
+- Podniesienie uprawnień (ang. Elevation of privilege)
 
 
-
-
-#### 1.2.1. Podszywanie się (ang. Spoofing)
+<h4 style="font-size: 20px"> 1.2.1. Podszywanie się (ang. Spoofing) </h4>
 
 <b>a) Kradzież tożsamości (ang. User Identity Spoofing)</b>
 
@@ -37,7 +41,7 @@ przed atakami brutalnej siły oraz nie implementuje uwierzytelniania wieloskład
 Powodem braków jest chęć zachowania prostoty systemu z uwagi na edukacyjny
 charakter projektu.
 
-b) <b>Kradzież sesji (ang. Session Hijacking)</b>
+<b>b) Kradzież sesji (ang. Session Hijacking)</b>
 
 <b>Opis zagrożenia:</b> Atakujący kradnie bądź przewiduje/zgaduje żeton sesji użytkownika przejmując jego sesje 
 aplikacji internetowej
@@ -49,7 +53,7 @@ aplikacji internetowej
 
 <b>Przyjęta strategia:</b> Ryzyko zredukowane - Projekt przewiduje implementacje wszystkich z wyżej wymienionych propozycji
 
-c) <b>Ataki typu XSS (and. Cross-site Scripting)</b>
+<b>c) Ataki typu XSS (and. Cross-site Scripting)</b>
 
 <b>Opis zagrożenia:</b> Atakujący wstrzykuje odpowiednio spreparowany kod do systemu, który później wykonywany
 przez użytkowników wymusza konkretne aktywności jak i również może przesyłać dane
@@ -63,9 +67,9 @@ wrażliwe do zewnętrznego źródła.
 <b>Przyjęta strategia:</b> Ryzyko zredukowane - Projekt systemu przewiduje implementacje wszystkich z wyżej wymienionych propozycji
 
 
-#### 1.2.2. Modyfikacja danych (ang. Tampering)
+<h4 style="font-size: 20px"> 1.2.2. Modyfikacja danych (ang. Tampering)</h4>
 
-a) <b>Atak typu "Man-in-the-Middle"</b>
+<b>a) Atak typu "Man-in-the-Middle"</b>
 
 <b>Opis zagrożenia:</b> Atakujący przechwytuje i modyfikuje nieszyfrowaną 
 komunikacje pomiędzy komponentami systemu.
@@ -76,7 +80,7 @@ komunikacje pomiędzy komponentami systemu.
 <b>Przyjęta strategia:</b> Ryzyko zredukowane - Projekt przewiduje użycie TLS w obu przypadkach komunikacji tj.
 Przeglądarka - serwer aplikacyjny oraz serwer aplikacyjny - baza danych
 
-b) <b>Atak typu "SSL stripping"</b>
+<b>b) Atak typu "SSL stripping"</b>
 
 <b>Opis zagrożenia:</b> W ataku "SSL stripping" atakujący doprowadza przeglądarkę użytkownika do przejścia z protokołu 
 szyfrowanego HTTPS na HTTP, co umożliwia mu później atak "Man-in-the-Middle".
@@ -87,9 +91,9 @@ szyfrowanego HTTPS na HTTP, co umożliwia mu później atak "Man-in-the-Middle".
 <b>Przyjęta strategia:</b> Ryzyko zredukowane - Projekt przewiduje konfiguracje HSTS oraz przekierowanie
 wszystkich zapytań HTTP na HTTPS w serwerze HTTP
 
-#### 1.2.3. Zaprzeczenie (ang. Repudiation)
+<h4 style="font-size: 20px"> 1.2.3. Zaprzeczenie (ang. Repudiation)</h4>
 
-a) <b>Nieautoryzowane dodanie, blokowanie czy nadanie praw użytkownikowi przez Administratora</b>
+<b>a) Nieautoryzowane dodanie, blokowanie czy nadanie praw użytkownikowi przez Administratora</b>
 
 <b>Opis zagrożenia:</b> Administrator ma pełną kontrolę nad tworzeniem/blokowaniem użytkowników w systemie,
 co może prowadzić do nadużyć ze strony osób pełniących tę funkcję.
@@ -102,7 +106,7 @@ operacja wymagała akceptacji przełożonego lub osoby trzeciej
 <b>Przyjęta strategia:</b> Akceptacja ryzyka - z uwagi na edukacyjny charakter projektu powyższe
 propozycje nie zostały uwzględnione w projekcie
 
-#### 1.2.4. Wyciek poufnych informacji (ang. Information disclosure)
+<h4 style="font-size: 20px"> 1.2.4. Wyciek poufnych informacji (ang. Information disclosure)</h4>
 
 <b>a) Wyciek danych wrażliwych</b>
 
@@ -137,7 +141,7 @@ infrastruktury systemu.
 <b>Przyjęta strategia:</b> Ryzyko zredukowane - Wymagania bezpieczeństwa systemu przewidują
 implementację wyżej wymienionej propozycji
 
-#### 1.2.5. Odmowa usługi z uwagi na brak zasobów (ang. Denial of service)
+<h4 style="font-size: 20px"> 1.2.5. Odmowa usługi z uwagi na brak zasobów (ang. Denial of service)</h4>
 
 <b>a) Atak typu "Distributed Denial of Service - DDoS"</b>
 
@@ -153,7 +157,7 @@ tj. np. limity na liczbę żądań w danym czasie dla danego adresu IP
 przed tego typu atakami, jednakże architektura systemu jest skalowalna więc daje to możliwość
 łatwego zapewnienia nadmiarowej infrastruktury bez znacznych modyfikacji w systemie.
 
-#### 1.2.6. Podniesienie uprawnień (ang. Elevation of privilege)
+<h4 style="font-size: 20px"> 1.2.6. Podniesienie uprawnień (ang. Elevation of privilege)</h4>
 
 <b>a) Podniesienie uprawnień poprzez atak wstrzykiwania kodu SQL (ang. SQL Injection)</b>
 
