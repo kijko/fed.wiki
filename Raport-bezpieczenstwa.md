@@ -6,8 +6,8 @@ których wynikiem są dokumenty [Wymagania](./Wymagania.md) oraz
 
 ### 1.1. Wymagania bezpieczeństwa
 
-Dokument [Wymagania](./Wymagania.md), obok samych wymagań funkcjonalnych aplikacji,
-opisuje również wymagania bezpieczeństwa jakie system powinien spełniać.
+Dokument [Wymagania](./Wymagania.md) prócz samych wymagań funkcjonalnych aplikacji,
+w rozdziale 3 opisuje również wymagania bezpieczeństwa jakie system powinien spełniać.
 
 ### 1.2. Identyfikacja zagrożeń
 
@@ -21,7 +21,7 @@ przez inżynierów Microsoft w 1990r. wyszczególniamy następujące kategorie z
 
 #### 1.2.1. Podszywanie się (ang. Spoofing)
 
-a) <b>Kradzież tożsamości (ang. User Identity Spoofing)</b>
+<b>a) Kradzież tożsamości (ang. User Identity Spoofing)</b>
 
 <b>Opis zagrożenia:</b> Atakujący wykorzystuje kradzone dane uwierzytelniające do podszycia się pod danego użytkownika.
 Dane uwierzytelniające mogą zostać zdobyte w skutek udanego ataku typu "Phishing" bądź ataku brutalnej siły na mechanizm
@@ -104,7 +104,54 @@ propozycje nie zostały uwzględnione w projekcie
 
 #### 1.2.4. Wyciek poufnych informacji (ang. Information disclosure)
 
+<b>a) Wyciek danych wrażliwych</b>
+
+<b>Opis zagrożenia:</b> System oprócz danych kont użytkowników przechowuje również dane wrażliwe 
+o użytkownikach takie jak imię i nazwisko. Dane te są atrakcyjne dla atakujących i mogą zostać wykradzione na
+skutek luki bezpieczeństwa w systemie lub nawet w sposób fizyczny np. kradzież dysku maszyny 
+obsługującej bazę danych systemu.
+
+<b>Propozycje na ograniczenie ryzyka:</b>
+1. Szyfrowanie danych podczas transmisji/komunikacji
+2. Szyfrowanie danych w spoczynku - szyfrowanie dysków
+
+<b>Przyjęta strategia:</b> Ryzyko częściowo zredukowane / cześciowo przeniesione na serwis bazy danych
+ElephantSQL - Dane w transmisji będą silnie szyfrowane, natomiast w spoczynku (w bazie danych) 
+część odpowiedzialności przeniesiona została na dostawcę usługi bazy danych, który zapewnia szyfrowanie.
+
+Dodatkowym czynnikiem zwiększającym ryzyko wycieku jest to, że korzystamy z darmowego planu ElephantSQL.
+Serwer bazy danych systemu jest współdzielony z innymi darmowymi użytkownikami platformy.
+Z uwagi na edukacyjny charakter projektu jest to ryzyko, które akceptujemy.
+
+<b>b) Wyciek szczegółów implementacyjnych systemu w komunikatach błędów</b>
+
+<b>Opis zagrożenia:</b> Zbyt szczegółowe komunikaty o błędach ujawniające szczegóły
+implementacyjne systemu (np. użyte technologie) 
+ułatwiają atakującym wyszukiwanie luk bezpieczeństwa
+
+<b>Propozycje na ograniczenie ryzyka:</b>
+1. System zwraca obsolutne minimum lub brak informacji o błędzie dla użytkownika.
+Szczegóły błędów logowane są w specjalnym logu dostępnym jedynie dla administratorów
+infrastruktury systemu.
+
+<b>Przyjęta strategia:</b> Ryzyko zredukowane - Wymagania bezpieczeństwa systemu przewidują
+implementację wyżej wymienionej propozycji
+
 #### 1.2.5. Odmowa usługi z uwagi na brak zasobów (ang. Denial of service)
+
+<b>a) Atak typu "Distributed Denial of Service - DDoS"</b>
+
+<b>Opis zagrożenia:</b> Atak "DDoS" ma na celu przeciążenie systemu poprzez generowanie dużej
+ilości sztucznego ruchu sieciowego z wielu miejsc, imitując użytkowników korzystających z systemu.
+
+<b>Propozycje na ograniczenie ryzyka:</b>
+1. Implementacja mechanizmów wykrywających i chroniących przed atakami DDoS 
+tj. np. limity na liczbę żądań w danym czasie dla danego adresu IP
+2. Zapewnienie nadmiarowej infrastruktury zdolnej obsłużyć skokowy wzrost ruchu użytkowników
+
+<b>Przyjęta strategia:</b> Akceptacja ryzyka / Ryzyko częściowo zredukowane - System nie przewiduje mechanizmów wykrywających/chroniących
+przed tego typu atakami, jednakże architektura systemu jest skalowalna więc daje to możliwość
+łatwego zapewnienia nadmiarowej infrastruktury bez znacznych modyfikacji w systemie.
 
 #### 1.2.6. Podniesienie uprawnień (ang. Elevation of privilege)
 
