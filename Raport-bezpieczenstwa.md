@@ -174,6 +174,40 @@ bazą danych
 <b>Przyjęta strategia:</b> Ryzyko zredukowane - wymagania bezpieczeństwa uwzględniają wyżej wymienione propozycje
 
 ## 2. Faza budowy oprogramowania
-tbd
+
+### 2.1. Analiza kodu
+
+#### 2.1.1. Aplikacja cliencka
+todo
+
+#### 2.1.2. Aplikacja serwerowa
+Aplikacja serwerowa została napisana w języku Java, przy użyciu bardziej dynamicznego języka Groovy.
+Działa na środowisku uruchomieniowym Javy w wersji 17 i korzysta z frameworka Spring, a dokładniej z jego reaktywnego modułu Spring WebFlux. 
+
+Ze względu na reaktywny charakter systemu, kod aplikacji może być trudniejszy do zrozumienia.
+
+Struktura klas aplikacji została uporządkowana w następujące pakiety:
+1. **pl.edu.prz.baw.houston.fed**: Klasy odpowiedzialne za globalną konfigurację aplikacji
+2. **pl.edu.prz.baw.houston.fed.auth**: Klasy konfiguracyjne uwierzytelniania i autoryzacji, głównie w oparciu o Spring Security
+3. **pl.edu.prz.baw.houston.fed.money**: Klasy związane z logiką finansową, taką jak konta klientów i przelewy
+4. **pl.edu.prz.baw.houston.fed.usermgmt**: Klasy zawiązane z logiką zarządzania użytkownikami przez administratorów
+5. **pl.edu.prz.baw.houston.fed.db**: Pomocnicze klasy do komunikacji z relacyjną bazą danych, wygenerowane automatycznie przez wtyczkę Gradle dla biblioteki Jooq i
+dodane ręcznie do repozytorium
+
+Konfiguracja aplikacji w formacie `.properties` znajduje się w katalogu `src/main/resources`.
+Dodatkowo, w pliku `src/main/resources/db/schema.sql` znajduje się zbiór zapytań SQL do inicjalizacji schematu bazy danych.
+Aplikacja nie wykorzystuje żadnego z dostępnych narzędzi wersjonowania bazy danych
+
+Komunikacja z relacyjną bazą danych odbywa z użyciem framework'a Jooq zintegrowanego z framework'iem Spring.
+Projekt jest kompilowany/budowany przy użyciu narzędzia Gradle do pojedynczego pliku `.jar` (tzw. "fat jar"), 
+zawierającego zarówno pliki klas stworzone na potrzeby systemu, jak i wszystkie zależności aplikacji. 
+Dzięki takiemu rozwiązaniu uruchomienie aplikacji jest bardzo proste i sprowadza się do wykonania polecenia `java -jar aplikacja.jar`
+
+W folderze `docs` znajduje się dokumentacja OpenAPI 3, opisująca interfejs HTTP aplikacji zorganizowany w myśl
+wzorca REST API
+
+### 2.2. Przegląd kodu
+todo
+
 ## 3. Faza wdrożenia
 tbd
