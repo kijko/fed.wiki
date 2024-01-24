@@ -175,14 +175,11 @@ bazą danych
 
 ## 2. Faza budowy oprogramowania
 
-### 2.1. Analiza kodu
+### 2.1. Ogólny przegląd kodu
 
-#### 2.1.1. Aplikacja cliencka
-todo
-
-#### 2.1.2. Aplikacja serwerowa
+#### 2.1.1. Aplikacja serwerowa
 Aplikacja serwerowa została napisana w języku Java, przy użyciu bardziej dynamicznego języka Groovy.
-Działa na środowisku uruchomieniowym Javy w wersji 17 i korzysta z frameworka Spring, a dokładniej z jego reaktywnego modułu Spring WebFlux. 
+Działa na środowisku uruchomieniowym Javy w wersji 17 i korzysta z frameworka "Spring", a dokładniej z jego reaktywnego modułu Spring WebFlux. 
 
 Ze względu na reaktywny charakter systemu, kod aplikacji może być trudniejszy do zrozumienia.
 
@@ -206,8 +203,55 @@ Dzięki takiemu rozwiązaniu uruchomienie aplikacji jest bardzo proste i sprowad
 W folderze `docs` znajduje się dokumentacja OpenAPI 3, opisująca interfejs HTTP aplikacji zorganizowany w myśl
 wzorca REST API
 
-### 2.2. Przegląd kodu
-todo
+#### 2.1.2. Aplikacja kliencka
+Aplikacja kliencka jest prostą aplikacją napisaną w języku JavaScript z użyciem frameworka "React". Uruchamianie projektu lokalnie
+oraz budowa artefaktów produkcyjnych odbywa się poprzez NPM (Menadżer pakietów Node) oraz środowisko uruchomieniowe Node w wersji 20.
+
+Widoki zaimplementowane zostały jako `komponenty funkcyjne` stylowane kaskadowym arkuszem styli CSS.
+Komunikacja z aplikacją serwerową odbywa się za pośrednictwem popularnej biblioteki `Axios`, która to z kolei wykorzystuje
+`Fetch API` przeglądarki internetowej.
+
+Zasoby końcowe (artefakty) tj. główny plik `index.html` oraz zbiór zminifikowanych plików `.js` umieszczane są w 
+wewnątrz pliku `.jar` aplikacji serwerowej i serwowane są przez serwer HTTP w nią wbudowany
+
+### 2.2. Szczegółowy przegląd kodu
+
+### 2.2.1. Znalezione podatności aplikacji serwerowej
+
+| #       | Nazwa                                                                                      | Poziom ryzyka | Wyjaśnienie                                                                                                                                                                                                                                                                                                           | Wystąpienie                                                                                                 | Propozycja naprawy                                                                                                                                                                           |
+|---------|--------------------------------------------------------------------------------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 2.2.1.1 | Brak weryfikacji polityki silnego hasła                                                    | WYSOKI        | Logika rejestracji nie weryfikuje siły hasła określonego dla użytkownika przy jego dodawaniu przez Administratora                                                                                                                                                                                                     | Klasa: "pl.edu.prz.baw.houston.fed.usermgmt.UserManagementHandler", Metoda: "post"                          | Implementacja logiki weryfikującej minimalną siłę hasła tj. długość minimalna 10 znaków, zawiera jedną cyfrę oraz znak specjalny                                                             |
+| 2.2.1.2 | Brak funkcjonalności zmiany hasła oraz mechanizmów wymuszających regularną jego zmianę     | WYSOKI        | Brak możliwości zmiany hasła użytkownika może powodować poważne zagrożenie w przypadku np. wycieku hasła. Wielu użytkowników stosuje jedno hasło do wszystkich serwisów z których korzysta. Prawdopodobieństwo wycieku zawsze jest wysokie. Użytkownik powinien mieć łatwą i szybką możliwość zmiany hasła do systemu | -                                                                                                           | Implementacja funkcjonalności                                                                                                                                                                |
+| 2.2.1.3 | Interfejs REST API obsługujący logowanie podatny na atak brutalnej siły (ang. brute force) | WYSOKI        | Atakujący ma nieograniczoną możliwość wywoływania interfejsu logowania z błędnym hasłem co może prowadzić do jego odgadnięcia bądź też obciążenia serwera (atak "DoS - Denial of Service")                                                                                                                            | Klasa: "pl.edu.prz.baw.houston.fed.auth.JwtAuthFilter" oraz "pl.edu.prz.baw.houston.fed.auth.SignInHandler" | System powinien zliczać liczbę nieudanych prób uwierzytelniania i blokować konto (oraz możliwość wywołania mechanizmu uwierzytelniania) w przypadku 5-ciu nieudanych prób w ciągu 60 sekund. |
+| 2.2.1.4 | Brak uwierzytelniania dwuskładnikowego                                                     | ŚREDNI        | Jednoskładnikowe uwierzytelnianie nie jest wystarczające w systemie przetwarzającym dane wrażliwe                                                                                                                                                                                                                     | -                                                                                                           | Implementacja dodatkowej metody uwierzytelniania użytkowników np. kod SMS                                                                                                                    |
+| 2.2.1.5 | Brak weryfikacji danych wejściowych                                                        | ŚREDNI        | W implementacji znaleziono wiele braków w mechanizmach kontroli danych wejściowych co może prowadzić do niepoprawności w działaniu systemu                                                                                                                                                                            | Klasa: "pl.edu.prz.baw.houston.fed.money.TransfersHandler", Metoda: "post"                                  | Implementacja odpowiednich mechanizmów kontroli danych wejściowych                                                                                                                            |
+| 2.2.1.6 | Braki w logowaniu istotnych akcji w systemie                                               | NISKI         | W implementacji systemu brak odpowiedniego logowania akcji użytkowników. Informacje te nie są gromadzone w bazie danych ani głównym logu aplikacji                                                                                                                                                                    | Cały kod                                                                                                    | Implementacja odpowiedniego logowania do głównego logu aplikacji jak i gromadzenia logów audytowych w bazie danych                                                                           |
+ 
+### 2.2.2. Odporność aplikacji serwerowej
+| #       | Nazwa                                      | Wyjaśnienie                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Wystąpienie                                                                        |
+|---------|--------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
+| 2.2.2.1 | Odporność na CSRF                          | Poprawna konfiguracja nagłówków CORS (Cross-Origin Resource Sharing) zabezpiecza aplikację przed niektórymi wariantami ataków CSRF                                                                                                                                                                                                                                                                                                                                                                                         | Klasa: "pl.edu.prz.baw.houston.fed.SecurityConfig", Metoda: "apiFilterChain"       |
+| 2.2.2.2 | Autoryzacja                                | Interfejs REST API został poprawnie zaprojektowany oraz zaimplementowany. Autoryzacja zaimplementowano z użyciem sprawdzonego i popularnego rozwiązania Spring Security                                                                                                                                                                                                                                                                                                                                                    | Klasa: "pl.edu.prz.baw.houston.fed.SecurityConfig", Metoda: "apiFilterChain"       |
+| 2.2.2.3 | Sesja użytkownika                          | Sesja użytkownika została poprawnie zaimplementowana z użyciem sprawdzonego wzorca żetonów dostępu "JWT". Czas życia żetonu (długość sesji użytkownika) wynosi godzinę, co zwiększa bezpieczeństwo w przypadku kradzieży żetonu. Żeton podpisywany jest z użyciem bezpiecznego algorytmu haszującego "SHA-512", który zapewnia wystarczające bezpieczeństwo jego sygnatury. Hasło użyte do podpisania żetonu <b>nie jest</b> zaszyte w kodzie aplikacji, a bezpiecznie przekazywane do procesu przez zmienną środowiskową. | Klasa: "pl.edu.prz.baw.houston.fed.auth.JWT"                                       |
+| 2.2.2.4 | Haszowanie danych wrażliwych               | Para nazwa użytkownika i hasło służące do uwierzytelniania użytkownika przechowywane są w bazie danych w formie zahaszowanej. Haszowanie przeprowadzane jest z użyciem bezpiecznego algorytmu SHA-256                                                                                                                                                                                                                                                                                                                      | Klasa: "pl.edu.prz.baw.houston.fed.usermgmt.UserManagementHandler", Metoda: "post" |
+| 2.2.2.5 | Odporność na ataki typu "SQL Injection"    | Aplikacja korzysta z biblioteki JOOQ przy komunikacji z bazą danych. Biblioteka ta z kolei korzysta z funkcjonalności bazy danych "Prepared Statements" co czyni system niewrażliwym na tego typu ataki                                                                                                                                                                                                                                                                                                                    | Cały kod                                                                           |
+| 2.2.2.6 | Poprawna obsługa błędów                    | Domyślna konfiguracja framework'a Spring zapewnia ukrycie szczegółów błędów jeśli takowe wystąpią. Poza błędnym statusem odpowiedzi HTTP 500 i krótką wiadomością o błędzie żaden ze szczegółów implementacyjnych nie jest ujawniany                                                                                                                                                                                                                                                                                       | Cały kod                                                                           |
+| 2.2.2.7 | Funkcjonalność blokowania dostępu do konta | Zaimplementowano możliwość blokowania konta dowolnego użytkownika przez Administratora, co zwiększa bezpieczeństwo w przypadkach kradzieży dostępu to konta                                                                                                                                                                                                                                                                                                                                                                | Klasa: "pl.edu.prz.baw.houston.fed.auth.JwtAuthFilter"                             |
+
+### 2.2.3. Znalezione podatności aplikacji klienckiej
+tbd
 
 ## 3. Faza wdrożenia
+tbd
+
+java security manager:
+https://snyk.io/blog/10-java-security-best-practices/
+
+- brak ddos protection
+- uzytkownik bazy danych zbyt duzo mocy
+- https i tls pomiedzy apka a przegladarka i apka a baza
+## 4. Analiza bezpieczeństwa wybranej biblioteki wykorzystanej w systemie
+tbd
+
+## 5. Wnioski
 tbd
