@@ -1,9 +1,27 @@
 # Raport bezpieczeństwa systemu: "System Rezerwy Federalnej"
 
+-----------------------------------------------------------------
+
 Zespół: <b>Houston</b>
 - Maciej Kijko - 178081
 - Michał Konieczny - 160408
 - Paweł Prokop - TODO
+
+Link do aplikacji: https://fed-app.azurewebsites.net/
+Użytkownicy testowi:
+
+| Typ użytkownika | nazwa użytkownika / hasło |
+|-----------------|---------------------------|
+| Administrator   | admin / admin             |
+| Klient banku 1  | client1 / client1         |
+| Klient banku 2  | client2 / client2         |
+| Pracownik banku | emp / emp                 |
+
+
+
+------------------------------------------------------------------
+
+
 
 Raport podzielony został na 5 rozdziałów:
 1. [Faza zbierania wymagań i projektowania](#1-faza-zbierania-wymagań-i-projektowania)
