@@ -1,3 +1,30 @@
+# Raport bezpieczeństwa systemu: "System Rezerwy Federalnej"
+
+Zespół: <b>Houston</b>
+- Maciej Kijko - 178081
+- Michał Konieczny - 160408
+- Paweł Prokop - TODO
+
+Raport podzielony został na 5 rozdziałów:
+1. [Faza zbierania wymagań i projektowania](#1-faza-zbierania-wymagań-i-projektowania)
+2. [Faza budowy oprogramowania](#2-faza-budowy-oprogramowania)
+3. [Faza wdrożenia](#3-faza-wdrożenia)
+4. [Analiza bezpieczeństwa wybranej biblioteki wykorzystanej w systemie](#4-analiza-bezpieczeństwa-wybranej-biblioteki-wykorzystanej-w-systemie)
+5. [Podsumowanie](#5-podsumowanie)
+
+
+Rozdział 1 zawiera przegląd bezpieczeństwa fazy zbierania wymagań oraz projektowania systemu w którym z użyciem
+metodologii "STRIDE" zidentyfikowaliśmy zagrożenia, które powinny zostać zniwelowane już na tak wczesnym etapie tworzenia projektu.
+
+Rozdział 2 zawiera ogólny oraz szczegółowy przegląd kodu implementacji zarówno części serwerowej jak i klienckiej systemu.
+
+Rozdział 3 punktuje braki oraz zagrożenia w sposobie oraz mechanizmach wdrożenia systemu do infrastruktury produkcyjnej.
+
+Rozdział 4 zawiera analizę bezpieczeństwa wybranej biblioteki użytej w systemie. Wybraną biblioteką jest framework "Spring",
+a dokładniej moduły "core" w wersji "6.1.2" oraz "security" w wersji "6.2.1".
+
+Rozdział 5 to podsumowanie i ogólna ocena ryzyka wdrożenia aktualnej implementacji systemu
+
 ## 1. Faza zbierania wymagań i projektowania
 
 Przegląd bezpieczeństwa fazy zbierania wymagań i projektowania systemu
