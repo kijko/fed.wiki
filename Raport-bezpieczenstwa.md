@@ -309,6 +309,8 @@ systemu:
 
 ## 4. Analiza bezpieczeństwa wybranej biblioteki wykorzystanej w systemie
 
+> **_Wybrana biblioteka:_** Spring Framework 
+
 W wyniku analizy podatności w Spring, zidentyfikowano lukę w wersjach 6.0.15 i 6.1.2. Jeśli atakujący dostarczy specjalnie spreparowane żądanie HTTP, może doprowadzić do wyczerpania zasobów i przerwy w działaniu usługi (DoS*). 
 Podatność dotyczy aplikacji, które korzystają z Spring MVC oraz klas Spring Security w wersji 6.1.6+ lub 6.2.1+.
 
