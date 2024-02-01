@@ -5,7 +5,7 @@
 Zespół: <b>Houston</b>
 - Maciej Kijko - 178081
 - Michał Konieczny - 160408
-- Paweł Prokop - TODO
+- Paweł Prokop - 165090
 
 Link do aplikacji: https://fed-app.azurewebsites.net/
 
@@ -289,8 +289,8 @@ wewnątrz pliku `.jar` aplikacji serwerowej i serwowane są przez serwer HTTP w 
 
 | #        | Nazwa                                              | Poziom ryzyka | Wyjaśnienie                                                                                                                                                                                                    | Wystąpienie | Propozycja naprawy                                                                                  |
 |----------|----------------------------------------------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|-----------------------------------------------------------------------------------------------------|
-| 2.2.3.1. | Zwiększone ryzyko kradzieży żetonu sesji           | WYSOKI        | Żeton sesji w aplikacji klienckiej składowany jest w pamięci "Local Storage" przeglądarki, co nie jest najlepszym miejscem na tego typu dane z uwagi na łatwy dostęp w przypadku pomyślnego ataku np. typu XSS | TODO        | Ciastka (cookies) są bezpieczniejszym miejscem na żetony sesji                                      |
-| 2.2.3.2. | Brak sprawdzania poprawności danych w formularzach | NISKIE        | Żaden z formularzy nie sprawdza poprawności danych przed wysłaniem ich do serwera                                                                                                                              | TODO        | Implementacja mechanizmów kontroli danych w przeglądarce - jeszcze zanim zostaną wysłane do serwera |
+| 2.2.3.1. | Zwiększone ryzyko kradzieży żetonu sesji           | WYSOKI        | Żeton sesji w aplikacji klienckiej składowany jest w pamięci "Local Storage" przeglądarki, co nie jest najlepszym miejscem na tego typu dane z uwagi na łatwy dostęp w przypadku pomyślnego ataku np. typu XSS | plik "auth.js", linia 5        | Ciastka (cookies) są bezpieczniejszym miejscem na żetony sesji                                      |
+| 2.2.3.2. | Brak sprawdzania poprawności danych w formularzach | NISKIE        | Żaden z formularzy nie sprawdza poprawności danych przed wysłaniem ich do serwera                                                                                                                              | Każdy z formularzy        | Implementacja mechanizmów kontroli danych w przeglądarce - jeszcze zanim zostaną wysłane do serwera |
 
 ## 3. Faza wdrożenia
 
